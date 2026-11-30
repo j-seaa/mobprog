@@ -28,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: CustomText(
           text: _selectedIndex == 1 ? 'Notifications' : 'SNAPI',
           fontSize: ScreenUtil().setSp(25),
-          color: snapiYellow,
+          color: _selectedIndex == 1 ? snapiYellow : fbTextColorWhite,
           fontFamily: 'Klavika',
           fontWeight: FontWeight(700),
         ), // CustomText
