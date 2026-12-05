@@ -1,3 +1,4 @@
+import 'package:aguirre_mobprog/screens/profile_screen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:aguirre_mobprog/constants.dart';
 import 'package:aguirre_mobprog/screens/newsfeed_screen.dart';
@@ -15,6 +16,12 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +42,11 @@ class _HomeScreenState extends State<HomeScreen> {
       ), // AppBar
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsfeedScreen(), NotificationScreen()],
+        children: const <Widget>[
+          NewsfeedScreen(),
+          NotificationScreen(),
+          ProfileScreen(),
+        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -66,8 +77,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onTappedBar(int value) {
-    if (value > 1) return;
-
     setState(() {
       _selectedIndex = value;
     });

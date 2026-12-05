@@ -1,4 +1,4 @@
-import 'package:aguirre_mobprog/widgets/newsfeed_card.dart';
+import 'package:aguirre_mobprog/widgets/post_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 class NewsfeedScreen extends StatelessWidget {

@@ -3,15 +3,18 @@ import 'package:aguirre_mobprog/constants.dart';
 import 'package:aguirre_mobprog/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
-class NewsfeedCard extends StatelessWidget {
+typedef NewsfeedCard = PostCard;
+
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int? numOfLikes;
   final String? imageUrl;
   final String? profileImageUrl;
+  final String? avatarImage;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -19,6 +22,7 @@ class NewsfeedCard extends StatelessWidget {
     this.numOfLikes,
     this.imageUrl,
     this.profileImageUrl,
+    this.avatarImage,
   });
 
   @override
@@ -163,7 +167,7 @@ class NewsfeedCard extends StatelessWidget {
   }
 
   Widget _buildProfileAvatar({double radius = 20}) {
-    final profileImageUrl = this.profileImageUrl;
+    final profileImageUrl = avatarImage ?? this.profileImageUrl;
     final initials = userName
         .split(' ')
         .where((part) => part.isNotEmpty)
