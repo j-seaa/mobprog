@@ -9,14 +9,19 @@ class NotificationWidget extends StatelessWidget {
     required this.name,
     required this.post,
     required this.description,
+    this.avatarImage,
   });
 
   final String name;
   final String post;
   final String description;
+  final String? avatarImage;
 
   @override
   Widget build(BuildContext context) {
+    final imagePath = avatarImage?.trim() ?? '';
+    final radius = ScreenUtil().setSp(20);
+
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: ScreenUtil().setWidth(15),
@@ -26,9 +31,22 @@ class NotificationWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CircleAvatar(
-            radius: ScreenUtil().setSp(20),
+            radius: radius,
             backgroundColor: fbLightPrimary,
-            child: Icon(Icons.notifications, color: fbPrimary),
+            child: imagePath.isEmpty
+                ? Icon(Icons.notifications, color: fbPrimary)
+                : ClipOval(
+                    child: Image(
+                      image: imagePath.startsWith('http')
+                          ? NetworkImage(imagePath)
+                          : AssetImage(imagePath),
+                      width: radius * 2,
+                      height: radius * 2,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) =>
+                          Icon(Icons.notifications, color: fbPrimary),
+                    ),
+                  ),
           ),
           SizedBox(width: ScreenUtil().setWidth(10)),
           Expanded(

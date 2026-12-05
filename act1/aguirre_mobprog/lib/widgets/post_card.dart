@@ -3,8 +3,6 @@ import 'package:aguirre_mobprog/constants.dart';
 import 'package:aguirre_mobprog/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
-typedef NewsfeedCard = PostCard;
-
 class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;

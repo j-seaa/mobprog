@@ -14,6 +14,10 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  static const _profileName = 'Jacey Aguirre';
+  static const _profileAvatarUrl =
+      'https://api.dicebear.com/9.x/avataaars/png?seed=Jacey';
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -47,8 +51,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         CircleAvatar(
                           radius: ScreenUtil().setSp(50),
-                          backgroundImage: NetworkImage(
-                            'https://i.redd.it/vxjoya9vcd841.jpg',
+                          backgroundColor: fbLightPrimary,
+                          child: ClipOval(
+                            child: Image.network(
+                              _profileAvatarUrl,
+                              width: ScreenUtil().setSp(100),
+                              height: ScreenUtil().setSp(100),
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  Icon(
+                                    Icons.person,
+                                    size: ScreenUtil().setSp(50),
+                                    color: fbDarkPrimary,
+                                  ),
+                            ),
                           ),
                         ),
                         Positioned(
@@ -78,7 +94,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      text: 'Victor Von Doom',
+                      text: _profileName,
                       fontSize: ScreenUtil().setSp(15),
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
@@ -87,7 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Row(
                       children: [
                         CustomText(
-                          text: '3K',
+                          text: '1.2K',
                           fontSize: ScreenUtil().setSp(15),
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -107,7 +123,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         SizedBox(width: ScreenUtil().setWidth(5)),
                         CustomText(
-                          text: '500',
+                          text: '350',
                           fontSize: ScreenUtil().setSp(15),
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -185,25 +201,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Column(
       children: [
         PostCard(
-          userName: 'Victor Von Doom',
-          postContent: 'Exploring the mysteries of the multiverse.',
+          userName: _profileName,
+          postContent: 'Working on new ideas and learning something every day.',
           date: 'Today at 10:30 AM',
           numOfLikes: 1200,
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          avatarImage: _profileAvatarUrl,
         ),
         PostCard(
-          userName: 'Victor Von Doom',
-          postContent: 'Unveiling the secrets of time travel.',
+          userName: _profileName,
+          postContent: 'Building mobile experiences with Flutter.',
           date: 'Yesterday at 3:45 PM',
           numOfLikes: 850,
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          avatarImage: _profileAvatarUrl,
         ),
         PostCard(
-          userName: 'Victor Von Doom',
-          postContent: 'Mastering the art of interdimensional travel.',
+          userName: _profileName,
+          postContent: 'A little progress each day adds up.',
           date: '2 days ago at 1:15 PM',
           numOfLikes: 950,
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          avatarImage: _profileAvatarUrl,
         ),
       ],
     );
@@ -213,64 +229,56 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Column(
       children: [
         CustomInfo(
-          name: 'Works',
-          post: 'King of Latveria',
-          description: 'Ruler of the nation of Latveria.',
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          name: 'Work',
+          post: 'Mobile App Development',
+          description: 'Learning to design and build mobile applications.',
+          avatarImage: _profileAvatarUrl,
         ),
         CustomInfo(
           name: 'Education',
-          post: 'Doctorate in Science',
-          description: 'Studied at Empire State University.',
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          post: 'Mobile Programming',
+          description: 'Exploring Flutter, Dart, and user interface design.',
+          avatarImage: _profileAvatarUrl,
         ),
         CustomInfo(
-          name: 'Hobbies',
-          post: 'Inventing and Experimenting',
-          description: 'Passionate about scientific research and innovation.',
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          name: 'Interests',
+          post: 'Flutter and UI Design',
+          description:
+              'Enjoys creating useful and user-friendly app experiences.',
+          avatarImage: _profileAvatarUrl,
         ),
       ],
     );
   }
 
   Widget _photos() {
-    return GridView.count(
+    const photos = [
+      'assets/images/pompompurin.jpg',
+      'assets/images/xmas-village.jpg',
+    ];
+
+    return GridView.builder(
       primary: false,
       padding: const EdgeInsets.all(20),
-      crossAxisSpacing: 10,
-      mainAxisSpacing: 10,
-      crossAxisCount: 2,
-      children: <Widget>[
-        Image.network(
-          'https://picsum.photos/seed/photo1/200/300',
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 10,
+        mainAxisSpacing: 10,
+      ),
+      itemCount: photos.length,
+      itemBuilder: (context, index) => ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Image.asset(
+          photos[index],
           fit: BoxFit.cover,
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[100],
-          child: Image.network(
-            'https://picsum.photos/seed/photo2/200/300',
-            fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => const ColoredBox(
+            color: appBackgroundColor,
+            child: Center(
+              child: Icon(Icons.image_not_supported, color: fbMutedTextColor),
+            ),
           ),
         ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[200],
-          child: Image.network(
-            'https://picsum.photos/seed/photo3/200/300',
-            fit: BoxFit.cover,
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[300],
-          child: Image.network(
-            'https://picsum.photos/seed/photo4/200/300',
-            fit: BoxFit.cover,
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

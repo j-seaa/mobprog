@@ -8,22 +8,22 @@ class NewsfeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        NewsfeedCard(
+        PostCard(
           userName: 'Pompompurin',
           postContent: 'hello owrld ^-^',
           date: '45 hours ago',
           numOfLikes: 10,
           profileImageUrl: 'assets/images/pompompurin.jpg',
-        ), // NewsfeedCard
-        NewsfeedCard(
+        ), // PostCard
+        PostCard(
           userName: 'Santa Claus',
           postContent: 'Merry Christmas!',
           date: 'December 25, 2023',
           numOfLikes: 80000,
           profileImageUrl: 'https://images.pexels.com/photos/40895019/pexels-photo-40895019.jpeg',
           imageUrl: 'assets/images/xmas-village.jpg',
-        ), // NewsfeedCard
-        NewsfeedCard(
+        ), // PostCard
+        PostCard(
           userName: 'Mia Chen',
           postContent: 'Starting the day with a good cup of coffee.',
           date: '2 hours ago',
@@ -31,21 +31,21 @@ class NewsfeedScreen extends StatelessWidget {
           profileImageUrl: 'https://i.pravatar.cc/150?img=47',
           imageUrl: 'https://images.pexels.com/photos/13013307/pexels-photo-13013307.jpeg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Liam Parker',
           postContent: 'Finally finished my weekend hiking trail!',
           date: 'May 1, 2025',
           numOfLikes: 567,
           profileImageUrl: 'https://i.pravatar.cc/150?img=12',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Sofia Reyes',
           postContent: 'Nothing beats spending time with family.',
           date: 'July 7, 2024',
           numOfLikes: 3884,
           profileImageUrl: 'https://i.pravatar.cc/150?img=32',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Noah Williams',
           postContent: '''
           Ang Pasko ay sumapit 
@@ -61,7 +61,7 @@ class NewsfeedScreen extends StatelessWidget {
           profileImageUrl: 'https://i.pravatar.cc/150?img=14',
           imageUrl: 'assets/images/gcashqr.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Ava Patel',
           postContent: 'Homemade cookies make any day better!',
           date: '10 hours ago',
@@ -69,14 +69,14 @@ class NewsfeedScreen extends StatelessWidget {
           profileImageUrl: 'https://i.pravatar.cc/150?img=44',
           imageUrl: 'https://images.pexels.com/photos/5847103/pexels-photo-5847103.jpeg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Ethan Brooks',
           postContent: 'Taking a little break and enjoying the sunshine.',
           date: 'January 18, 2018',
           numOfLikes: 29,
           profileImageUrl: 'https://i.pravatar.cc/150?img=11',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Isabella Nguyen',
           postContent: 'Just learned something new today. Keep practicing!',
           date: '1 day ago',
@@ -84,7 +84,7 @@ class NewsfeedScreen extends StatelessWidget {
           profileImageUrl: 'https://i.pravatar.cc/150?img=49',
           imageUrl: 'https://images.pexels.com/photos/11895469/pexels-photo-11895469.jpeg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Oliver James',
           postContent: 'Wishing everyone a relaxing weekend!',
           date: '2 days ago',

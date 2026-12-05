@@ -22,12 +22,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
             name: 'John Doe',
             post: 'Hello World!',
             description: 'This is a sample notification.',
+            avatarImage: 'assets/images/pompompurin.jpg',
           ),
           Divider(),
           NotificationWidget(
             name: 'Jane Smith',
             post: 'Birthday.',
             description: 'Liked a post.',
+            avatarImage: 'https://i.pravatar.cc/150?img=47',
           ),
           Divider(),
           NotificationWidget(
